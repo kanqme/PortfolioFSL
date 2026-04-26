@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Davide Ajazi — Portfolio FSL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ABOUT photo — crop toward face (lower in frame) */
+    .photo-real {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center 45%;
+      border-radius: var(--radius);
+      display: block;
+    }
+
+    /* TECH SKILLS — stile screenshot */
+    .tech-skills-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .tech-skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 60px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 700px) { .tech-skills-grid { grid-template-columns: 1fr; } }
+    .tech-skill-item {
+      display: flex; flex-direction: column; gap: 8px;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .tech-skill-item.visible { opacity: 1; transform: none; }
+    .tech-skill-header {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .tech-skill-name {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text);
+    }
+    .tech-skill-icon {
+      width: 26px; height: 26px; border-radius: 6px;
+      background: rgba(79,110,247,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0;
+    }
+    .tech-skill-pct {
+      font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--accent);
+    }
+    .tech-bar-track {
+      height: 5px; background: var(--surface2); border-radius: 10px; overflow: hidden;
+    }
+    .tech-bar-fill {
+      height: 100%; border-radius: 10px;
+      background: linear-gradient(90deg, #4f6ef7, #8b5cf6);
+      width: 0%; transition: width 1.3s cubic-bezier(0.16,1,0.3,1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">FSL<span>.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#chi-sono">Chi Sono</a></li>
+          <li><a href="#competenze">Competenze</a></li>
+          <li><a href="#percorso">Percorso FSL</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" onclick="closeMobile()">Home</a>
+      <a href="#chi-sono" onclick="closeMobile()">Chi Sono</a>
+      <a href="#competenze" onclick="closeMobile()">Competenze</a>
+      <a href="#percorso" onclick="closeMobile()">Percorso FSL</a>
+      <a href="#contatti" onclick="closeMobile()">Contatti</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg-text" id="heroBgText">PORTFOLIO</div>
+    <div class="hero-spotlight" id="heroSpotlight"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Portfolio FSL &nbsp;·&nbsp; A.S. 2025/2026</p>
+      <h1 class="hero-title">
+        <span class="hero-line" id="heroLine1">IL MIO</span>
+        <span class="hero-line" id="heroLine2">PORTFOLIO</span>
+      </h1>
+      <p class="hero-name" id="heroName">Davide Ajazi</p>
+      <p class="hero-sub" id="heroSub">Istituto Blaise Pascal · Informatica · 4ª Anno</p>
+      <div class="hero-cta" id="heroCta">
+        <a href="#percorso" class="btn-primary">Esplora i Progetti</a>
+        <a href="#chi-sono" class="btn-ghost">Scopri di più</a>
+      </div>
+    </div>
+    <button class="scroll-arrow" onclick="document.getElementById('chi-sono').scrollIntoView({behavior:'smooth'})" aria-label="Scorri">
+      <i data-lucide="chevron-down"></i>
+    </button>
+  </section>
+
+  <!-- ═══ CHI SONO ═══ -->
+  <section id="chi-sono" class="section about-section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01 / Chi Sono</span>
+        <h2 class="section-title">Il Mio Profilo</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-photo-col reveal-left">
+          <div class="photo-frame">
+            <img src="img/davide_photo.jpeg" alt="Davide Ajazi" class="photo-real">
+            <div class="photo-border"></div>
+          </div>
+          <div class="about-quick-info">
+            <div class="quick-item"><i data-lucide="map-pin"></i><span>Reggio Emilia</span></div>
+            <div class="quick-item"><i data-lucide="graduation-cap"></i><span>IIS Blaise Pascal</span></div>
+            <div class="quick-item"><i data-lucide="code-2"></i><span>Informatica</span></div>
+          </div>
+        </div>
+
+        <div class="about-text-col reveal-right">
+          <div class="about-intro-badge">Chi Sono</div>
+          <h3 class="about-name">Davide Ajazi</h3>
+
+          <p class="about-bio">Mi chiamo Davide Ajazi e sono uno studente appassionato di informatica. Durante il mio percorso scolastico ho sviluppato un forte interesse per la tecnologia, in particolare per il funzionamento dei computer e per lo sviluppo software. La scelta di questo indirizzo è nata dalla curiosità di capire cosa c'è dietro i programmi e le applicazioni che utilizziamo ogni giorno, e dalla voglia di imparare a crearli.</p>
+
+          <h4 class="about-subtitle">Obiettivi Formativi</h4>
+          <p>Il mio obiettivo è ampliare le mie conoscenze nel campo dell'informatica, con un interesse particolare per tutto ciò che riguarda l'intelligenza artificiale. Mi piacerebbe capire come funzionano i sistemi di AI, come vengono sviluppati e quali tecnologie ci sono dietro.</p>
+          <p>Sono interessato ad approfondire linguaggi come Python, molto utilizzato in questo ambito, e acquisire competenze per lavorare con dati, algoritmi e modelli intelligenti. In futuro vorrei specializzarmi proprio nel settore dell'intelligenza artificiale.</p>
+
+          <h4 class="about-subtitle">Hobby &amp; Interessi</h4>
+          <p>Nel tempo libero mi piace utilizzare il computer, sia per imparare cose nuove sia per divertimento. Sono interessato al mondo della tecnologia, ma mi piace anche rilassarmi con videogiochi o altre attività. Apprezzo tutto ciò che mi permette di sviluppare nuove abilità e mettermi alla prova.</p>
+
+          <h4 class="about-subtitle">Soft Skills</h4>
+          <ul class="about-list">
+            <li><i data-lucide="check-circle"></i> <strong>Lavoro di squadra:</strong> capacità di collaborare con gli altri per un obiettivo comune.</li>
+            <li><i data-lucide="check-circle"></i> <strong>Disciplina e Costanza:</strong> rispettare gli impegni e mantenere la determinazione.</li>
+            <li><i data-lucide="check-circle"></i> <strong>Problem Solving:</strong> approccio analitico e creativo nella risoluzione dei problemi.</li>
+          </ul>
+
+          <div class="about-stats">
+            <div class="stat-box">
+              <span class="stat-num" data-target="29">0</span>
+              <span class="stat-lbl">Ore FSL</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" data-target="6">0</span>
+              <span class="stat-lbl">Progetti</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" data-target="3">0</span>
+              <span class="stat-lbl">Anni</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COMPETENZE ═══ -->
+  <section id="competenze" class="section skills-section bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02 / Competenze</span>
+        <h2 class="section-title">Competenze</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- COMPETENZE TECNICHE -->
+      <h3 class="tech-skills-title">Competenze Tecniche</h3>
+      <div class="tech-skills-grid" id="techSkillsGrid">
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🌐</span>HTML</span>
+            <span class="tech-skill-pct">100%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="100%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🎨</span>CSS</span>
+            <span class="tech-skill-pct">100%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="100%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">⚙️</span>Assembly</span>
+            <span class="tech-skill-pct">100%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="100%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🐍</span>Python</span>
+            <span class="tech-skill-pct">100%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="100%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">➕</span>C++</span>
+            <span class="tech-skill-pct">70%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="70%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🔷</span>TypeScript</span>
+            <span class="tech-skill-pct">50%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="50%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🐘</span>PHP</span>
+            <span class="tech-skill-pct">45%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="45%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🟨</span>JavaScript</span>
+            <span class="tech-skill-pct">40%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="40%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🗄️</span>SQL</span>
+            <span class="tech-skill-pct">30%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="30%"></div></div>
+        </div>
+
+        <div class="tech-skill-item">
+          <div class="tech-skill-header">
+            <span class="tech-skill-name"><span class="tech-skill-icon">🎯</span>Dart</span>
+            <span class="tech-skill-pct">30%</span>
+          </div>
+          <div class="tech-bar-track"><div class="tech-bar-fill" data-width="30%"></div></div>
+        </div>
+
+      </div>
+
+      <!-- SOFT SKILLS CARDS -->
+      <div class="soft-skills-grid">
+        <div class="soft-card reveal-up">
+          <div class="soft-icon"><i data-lucide="users"></i></div>
+          <h3>Lavoro di Squadra</h3>
+          <p>Collaborazione efficace in team verso obiettivi comuni.</p>
+        </div>
+        <div class="soft-card reveal-up">
+          <div class="soft-icon"><i data-lucide="brain"></i></div>
+          <h3>Problem Solving</h3>
+          <p>Approccio analitico e creativo nella risoluzione dei problemi.</p>
+        </div>
+        <div class="soft-card reveal-up">
+          <div class="soft-icon"><i data-lucide="message-circle"></i></div>
+          <h3>Comunicazione</h3>
+          <p>Competenze comunicative sviluppate in contesti reali.</p>
+        </div>
+        <div class="soft-card reveal-up">
+          <div class="soft-icon"><i data-lucide="code-2"></i></div>
+          <h3>Competenze Digitali</h3>
+          <p>Utilizzo avanzato di strumenti digitali e tecnologie.</p>
+        </div>
+        <div class="soft-card reveal-up">
+          <div class="soft-icon"><i data-lucide="clock"></i></div>
+          <h3>Gestione del Tempo</h3>
+          <p>Organizzazione efficiente rispettando scadenze e priorità.</p>
+        </div>
+        <div class="soft-card reveal-up">
+          <div class="soft-icon"><i data-lucide="lightbulb"></i></div>
+          <h3>Creatività</h3>
+          <p>Pensiero innovativo applicato alla progettazione di soluzioni.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PERCORSO FSL ═══ -->
+  <section id="percorso" class="section fsl-section reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03 / Percorso FSL</span>
+        <h2 class="section-title">I Miei Progetti</h2>
+        <div class="section-line"></div>
+        <p class="section-sub">Le tappe della mia esperienza formativa scuola-lavoro</p>
+      </div>
+
+      <div class="year-block reveal-up">
+        <div class="year-label">
+          <span class="year-num">3ª</span>
+          <span class="year-txt">Superiore</span>
+        </div>
+        <div class="projects-grid">
+          <a href="ust.html" class="proj-card proj-ust">
+            <div class="proj-num">01</div>
+            <div class="proj-img-wrap"><img src="img/ust_cover.png" alt="UST" onerror="this.parentElement.classList.add('no-img')"></div>
+            <div class="proj-body">
+              <span class="proj-tag">1 ora 30 min</span>
+              <h3>UST</h3>
+              <p>Videolezione dell'Ufficio Scolastico Territoriale sul significato e le competenze del PCTO.</p>
+              <span class="proj-link">Leggi di più <i data-lucide="arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="monta-smonta.html" class="proj-card proj-monta">
+            <div class="proj-num">02</div>
+            <div class="proj-img-wrap"><img src="img/ms_cover.png" alt="Monta e Smonta" onerror="this.parentElement.classList.add('no-img')"></div>
+            <div class="proj-body">
+              <span class="proj-tag">4 ore</span>
+              <h3>Monta &amp; Smonta</h3>
+              <p>Smontaggio e rimontaggio di un PC fisso per avvicinarsi al mondo hardware.</p>
+              <span class="proj-link">Leggi di più <i data-lucide="arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="nonni-smart.html" class="proj-card proj-nonni">
+            <div class="proj-num">03</div>
+            <div class="proj-img-wrap"><img src="img/ns_cover.jpg" alt="Nonni Smart" onerror="this.parentElement.classList.add('no-img')"></div>
+            <div class="proj-body">
+              <span class="proj-tag">7.5 ore</span>
+              <h3>Nonni Smart</h3>
+              <p>Insegnamento dell'uso degli strumenti tecnologici a persone anziane, con il Comune di RE.</p>
+              <span class="proj-link">Leggi di più <i data-lucide="arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="year-block reveal-up">
+        <div class="year-label">
+          <span class="year-num">4ª</span>
+          <span class="year-txt">Superiore</span>
+        </div>
+        <div class="projects-grid">
+          <a href="cna.html" class="proj-card proj-cna">
+            <div class="proj-num">04</div>
+            <div class="proj-img-wrap"><img src="img/cna1.jpeg" alt="CNA" onerror="this.parentElement.classList.add('no-img')"></div>
+            <div class="proj-body">
+              <span class="proj-tag">4 ore</span>
+              <h3>CNA</h3>
+              <p>Incontro con le aziende del territorio a cura del CNA presso il Tecnopolo di Reggio Emilia.</p>
+              <span class="proj-link">Leggi di più <i data-lucide="arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="mi-presento.html" class="proj-card proj-presento">
+            <div class="proj-num">05</div>
+            <div class="proj-img-wrap"><img src="img/hr-manager-reading-cv-of-applicant-checking-valid-2025-12-17-22-16-00-utc-1-scaled-e1766499501513-1920x823.jpg" alt="Mi Presento" onerror="this.parentElement.classList.add('no-img')"></div>
+            <div class="proj-body">
+              <span class="proj-tag">2 ore</span>
+              <h3>Mi Presento</h3>
+              <p>Basi per la preparazione di un curriculum vitae e la gestione di un colloquio di selezione.</p>
+              <span class="proj-link">Leggi di più <i data-lucide="arrow-right"></i></span>
+            </div>
+          </a>
+          <a href="polarity.html" class="proj-card proj-polarity">
+            <div class="proj-num">06</div>
+            <div class="proj-img-wrap"><img src="img/polarity_cover.png" alt="Polarity" onerror="this.parentElement.classList.add('no-img')"></div>
+            <div class="proj-body">
+              <span class="proj-tag">2 ore</span>
+              <h3>Polarity</h3>
+              <p>Incontro per capire come nasce e si sviluppa un'applicazione dal punto di vista tecnico.</p>
+              <span class="proj-link">Leggi di più <i data-lucide="arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="year-block reveal-up">
+        <div class="year-label">
+          <span class="year-num">5ª</span>
+          <span class="year-txt">Superiore</span>
+        </div>
+        <div class="projects-grid tbd-grid">
+          <div class="proj-card proj-tbd">
+            <div class="proj-num">07</div>
+            <div class="proj-body">
+              <span class="proj-tag">In arrivo</span>
+              <h3>Progetto Finale</h3>
+              <p>Prossimamente — il progetto conclusivo che sintetizzerà tutte le competenze acquisite nel triennio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTATTI ═══ -->
+  <section id="contatti" class="section contact-section bg-alt reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">04 / Contatti</span>
+        <h2 class="section-title">Contattami</h2>
+        <div class="section-line"></div>
+        <p class="section-sub">Vuoi saperne di più? Scrivimi!</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal-up">
+          <div class="contact-icon"><i data-lucide="mail"></i></div>
+          <h4>Email</h4>
+          <p><a href="mailto:davide.ajazi@studenti.iispascal.it" class="contact-link">davide.ajazi@studenti.iispascal.it</a></p>
+        </div>
+        <div class="contact-card reveal-up">
+          <div class="contact-icon"><i data-lucide="phone"></i></div>
+          <h4>Telefono</h4>
+          <p>+39 0522 512351</p>
+        </div>
+        <div class="contact-card reveal-up">
+          <div class="contact-icon"><i data-lucide="school"></i></div>
+          <h4>Scuola</h4>
+          <p>IIS Blaise Pascal — Reggio Emilia</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">FSL<span>.</span></span>
+      <p>Davide Ajazi &nbsp;·&nbsp; Informatica &nbsp;·&nbsp; IIS Blaise Pascal &nbsp;·&nbsp; A.S. 2025/2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Tech skills bar animation
+    const techSection = document.getElementById('competenze');
+    const techObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        document.querySelectorAll('.tech-skill-item').forEach((item, i) => {
+          setTimeout(() => {
+            item.classList.add('visible');
+            const bar = item.querySelector('.tech-bar-fill');
+            if (bar) bar.style.width = bar.getAttribute('data-width');
+          }, i * 70);
+        });
+        techObserver.unobserve(techSection);
+      }
+    }, { threshold: 0.15 });
+    techObserver.observe(techSection);
+  </script>
+</body>
+</html>

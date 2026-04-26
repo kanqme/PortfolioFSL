@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Polarity | Portfolio FSL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inner.css">
+  <style>
+    /* ── STACK MAP ── */
+    .stack-section {
+      margin: 72px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius, 16px);
+      overflow: hidden;
+    }
+    .stack-header {
+      padding: 40px 48px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .stack-tag {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(79,110,247,0.1);
+      padding: 5px 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .stack-header h2 {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+    .stack-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 500px;
+    }
+    .stack-badge {
+      font-size: 48px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .stack-body { padding: 40px 48px 48px; }
+
+    /* Layer tabs */
+    .stack-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .stack-layer {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.25s;
+      cursor: pointer;
+    }
+    .stack-layer:hover, .stack-layer.open { border-color: var(--layer-color, var(--accent)); }
+
+    .stack-layer-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--surface2, #1c1d2a);
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .stack-layer.open .stack-layer-header {
+      background: rgba(79,110,247,0.06);
+    }
+
+    .stack-layer-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--layer-color, var(--accent));
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--layer-color, var(--accent));
+    }
+    .stack-layer-num {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--layer-color, var(--accent));
+      width: 28px;
+      flex-shrink: 0;
+    }
+    .stack-layer-name {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+    }
+    .stack-layer-subtitle {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .stack-layer-chevron {
+      color: var(--text-dim);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .stack-layer.open .stack-layer-chevron { transform: rotate(180deg); }
+
+    .stack-layer-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .stack-layer.open .stack-layer-body { max-height: 400px; }
+
+    .stack-layer-inner {
+      padding: 20px 22px 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 28px;
+    }
+    @media (max-width: 600px) {
+      .stack-layer-inner { grid-template-columns: 1fr; }
+      .stack-header, .stack-body { padding: 28px 24px; }
+    }
+
+    .stack-tech-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .stack-tech-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .stack-tech-name {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .stack-tech-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* Flow diagram */
+    .stack-flow {
+      margin-top: 32px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      background: var(--bg-alt, #0f1018);
+    }
+    .stack-flow-label {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .stack-flow-nodes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .flow-node-box {
+      width: 80px;
+      height: 64px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+      position: relative;
+    }
+    .flow-node-box:hover {
+      transform: translateY(-3px);
+    }
+    .flow-node-emoji { font-size: 22px; line-height: 1; }
+    .flow-node-label {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .flow-arrow {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 6px;
+    }
+    .flow-arrow-line {
+      width: 28px;
+      height: 2px;
+      background: var(--border);
+      position: relative;
+      animation: flowPulse 2s ease-in-out infinite;
+    }
+    .flow-arrow-line::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: -4px;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid rgba(240,241,255,0.15);
+    }
+    @keyframes flowPulse {
+      0%,100% { opacity: 0.4; }
+      50%      { opacity: 1; }
+    }
+
+    /* Color variants */
+    .layer-fe { --layer-color: #4f6ef7; }
+    .layer-be { --layer-color: #8b5cf6; }
+    .layer-db { --layer-color: #06b6d4; }
+    .layer-cloud { --layer-color: #10b981; }
+
+    .fn-fe { background: rgba(79,110,247,0.1); border-color: rgba(79,110,247,0.4); color: #4f6ef7; }
+    .fn-be { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.4); color: #8b5cf6; }
+    .fn-db { background: rgba(6,182,212,0.1);  border-color: rgba(6,182,212,0.4);  color: #06b6d4; }
+    .fn-cloud { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.4); color: #10b981; }
+  </style>
+</head>
+<body>
+  <header id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">FSL<span>.</span></a>
+      <nav><ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#percorso">Progetti</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <main class="inner-main">
+    <div class="container">
+      <a href="index.html#percorso" class="back-link"><i data-lucide="arrow-left"></i> Tutti i progetti</a>
+
+      <div class="inner-hero">
+        <div class="inner-hero-text">
+          <span class="inner-year">4ª Superiore &nbsp;·&nbsp; Progetto 06</span>
+          <h1 class="inner-title">Polarity</h1>
+          <p class="inner-sub">Incontro con i professionisti di Polarity per capire come nasce e cresce un'applicazione web moderna.</p>
+          <div class="inner-meta">
+            <span><i data-lucide="clock"></i> 2 ore + test</span>
+            <span><i data-lucide="tag"></i> Sviluppo Software</span>
+          </div>
+        </div>
+        <div class="inner-cover">
+          <img src="img/polarity_cover.png" alt="Polarity" onerror="this.parentElement.classList.add('inner-cover-placeholder'); this.remove();">
+        </div>
+      </div>
+
+      <div class="project-body">
+
+        <!-- SEZIONE 01 -->
+        <div class="proj-section" data-num="01">
+          <div class="proj-section-text">
+            <span class="proj-section-label">Il Web Moderno</span>
+            <h2>Cos'è un'App Web Oggi?</h2>
+            <p>L'incontro con i professionisti di Polarity è stato dedicato al funzionamento delle applicazioni web moderne e al modo in cui vengono progettate e sviluppate. Si è partiti da una riflessione iniziale su cosa significhi oggi "sito web", evidenziando come nel tempo il concetto si sia evoluto da semplici pagine statiche a sistemi complessi e dinamici.</p>
+            <p>Oggi un'applicazione web può essere considerata a tutti gli effetti un software strutturato, composto da più elementi che collaborano tra loro — interfaccia utente, logica di funzionamento, gestione dei dati e servizi in cloud. Questo permette la creazione di piattaforme più complete, veloci e scalabili.</p>
+          </div>
+          <div class="proj-section-media">
+            <img src="img/polarity_webapp.png" alt="Polarity - App Development" onerror="this.parentElement.classList.add('no-media'); this.remove();">
+          </div>
+        </div>
+
+        <!-- SEZIONE 02 -->
+        <div class="proj-section flip" data-num="02">
+          <div class="proj-section-text">
+            <span class="proj-section-label">Linguaggi &amp; Tecnologie</span>
+            <h2>JavaScript &amp; TypeScript</h2>
+            <p>Una parte importante dell'incontro è stata dedicata alle tecnologie utilizzate nello sviluppo. In particolare, si è parlato di JavaScript, uno dei linguaggi più diffusi nel mondo web, utilizzato sia per la parte visibile delle applicazioni sia per la gestione dei processi lato server.</p>
+            <p>È stato poi introdotto TypeScript, una versione più strutturata di JavaScript, pensata per migliorare la qualità del codice nei progetti più complessi. Questo linguaggio aiuta a ridurre gli errori e a rendere il lavoro di squadra più organizzato e affidabile.</p>
+          </div>
+          <div class="proj-section-media">
+            <img src="img/jsts.png" alt="Web App moderna" style="object-fit: contain; background: #0f172a; padding: 40px;" onerror="this.parentElement.classList.add('no-media'); this.remove();">
+          </div>
+        </div>
+
+        <!-- SEZIONE 03 -->
+        <div class="proj-section" data-num="03">
+          <div class="proj-section-text">
+            <span class="proj-section-label">Professione &amp; Responsabilità</span>
+            <h2>Il Lavoro dello Sviluppatore</h2>
+            <p>L'incontro ha evidenziato anche l'aspetto professionale dello sviluppo software. Creare un'applicazione non significa solo scrivere codice, ma anche garantire affidabilità, sicurezza e facilità di manutenzione nel tempo.</p>
+            <p>È stata sottolineata l'importanza di buone pratiche come la scrittura di codice ordinato, la collaborazione tra sviluppatori, la gestione di progetti condivisi e il rispetto delle richieste del cliente — elementi fondamentali in un contesto lavorativo reale.</p>
+            <ul>
+              <li><i data-lucide="code-2"></i> Scrivere codice pulito e ben strutturato</li>
+              <li><i data-lucide="users"></i> Collaborare in team su progetti complessi</li>
+              <li><i data-lucide="git-branch"></i> Gestire progetti condivisi con controllo versione</li>
+              <li><i data-lucide="briefcase"></i> Rispettare i requisiti e le aspettative del cliente</li>
+            </ul>
+          </div>
+          <div class="proj-section-media">
+            <img src="img/developer.png" alt="Polarity sviluppo" onerror="this.parentElement.classList.add('no-media'); this.remove();">
+          </div>
+        </div>
+
+        <!-- ── MAPPA DELLO STACK WEB MODERNO ── -->
+        <div class="stack-section">
+          <div class="stack-header">
+            <div>
+              <div class="stack-tag">Approfondimento Visivo</div>
+              <h2>Come è fatta un'app web moderna</h2>
+              <p>Ogni applicazione web è composta da livelli distinti che lavorano insieme. Esplora lo stack illustrato durante l'incontro con Polarity — apri ogni livello per scoprire tecnologie e ruoli.</p>
+            </div>
+            <div class="stack-badge">🏗️</div>
+          </div>
+
+          <div class="stack-body">
+
+            <!-- Layers accordion -->
+            <div class="stack-layers">
+
+              <!-- FRONTEND -->
+              <div class="stack-layer layer-fe" id="layer-fe">
+                <div class="stack-layer-header" onclick="toggleLayer('layer-fe')">
+                  <div class="stack-layer-dot"></div>
+                  <span class="stack-layer-num">01</span>
+                  <div>
+                    <div class="stack-layer-name">Frontend — Interfaccia Utente</div>
+                    <div class="stack-layer-subtitle">Quello che vede e tocca l'utente</div>
+                  </div>
+                  <i data-lucide="chevron-down" class="stack-layer-chevron"></i>
+                </div>
+                <div class="stack-layer-body">
+                  <div class="stack-layer-inner">
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🟨</span>
+                      <div>
+                        <span class="stack-tech-name">JavaScript / TypeScript</span>
+                        <span class="stack-tech-desc">Rendono le pagine dinamiche e interattive. TypeScript aggiunge sicurezza al codice.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">⚛️</span>
+                      <div>
+                        <span class="stack-tech-name">React / Vue / Angular</span>
+                        <span class="stack-tech-desc">Framework che semplificano la costruzione di interfacce complesse e riusabili.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🎨</span>
+                      <div>
+                        <span class="stack-tech-name">HTML &amp; CSS</span>
+                        <span class="stack-tech-desc">Le fondamenta di ogni pagina web: struttura e stile visivo.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">📦</span>
+                      <div>
+                        <span class="stack-tech-name">Vite / Webpack</span>
+                        <span class="stack-tech-desc">Strumenti che impacchettano e ottimizzano il codice prima del rilascio.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BACKEND -->
+              <div class="stack-layer layer-be" id="layer-be">
+                <div class="stack-layer-header" onclick="toggleLayer('layer-be')">
+                  <div class="stack-layer-dot"></div>
+                  <span class="stack-layer-num">02</span>
+                  <div>
+                    <div class="stack-layer-name">Backend — Logica Applicativa</div>
+                    <div class="stack-layer-subtitle">Il motore invisibile dell'applicazione</div>
+                  </div>
+                  <i data-lucide="chevron-down" class="stack-layer-chevron"></i>
+                </div>
+                <div class="stack-layer-body">
+                  <div class="stack-layer-inner">
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🟢</span>
+                      <div>
+                        <span class="stack-tech-name">Node.js</span>
+                        <span class="stack-tech-desc">Permette di usare JavaScript anche lato server, gestendo richieste e risposte.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🐍</span>
+                      <div>
+                        <span class="stack-tech-name">Python / Java / Go</span>
+                        <span class="stack-tech-desc">Linguaggi alternativi usati nel backend a seconda del tipo di progetto.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🔗</span>
+                      <div>
+                        <span class="stack-tech-name">API REST / GraphQL</span>
+                        <span class="stack-tech-desc">Protocolli che permettono al frontend e al backend di comunicare tra loro.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🔐</span>
+                      <div>
+                        <span class="stack-tech-name">Autenticazione &amp; Sicurezza</span>
+                        <span class="stack-tech-desc">Gestione di login, permessi e protezione dei dati sensibili degli utenti.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DATABASE -->
+              <div class="stack-layer layer-db" id="layer-db">
+                <div class="stack-layer-header" onclick="toggleLayer('layer-db')">
+                  <div class="stack-layer-dot"></div>
+                  <span class="stack-layer-num">03</span>
+                  <div>
+                    <div class="stack-layer-name">Database — Gestione dei Dati</div>
+                    <div class="stack-layer-subtitle">Dove vivono le informazioni dell'app</div>
+                  </div>
+                  <i data-lucide="chevron-down" class="stack-layer-chevron"></i>
+                </div>
+                <div class="stack-layer-body">
+                  <div class="stack-layer-inner">
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🐘</span>
+                      <div>
+                        <span class="stack-tech-name">PostgreSQL / MySQL</span>
+                        <span class="stack-tech-desc">Database relazionali: i dati sono organizzati in tabelle con relazioni precise.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🍃</span>
+                      <div>
+                        <span class="stack-tech-name">MongoDB</span>
+                        <span class="stack-tech-desc">Database non relazionale: più flessibile, ideale per dati con struttura variabile.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">⚡</span>
+                      <div>
+                        <span class="stack-tech-name">Redis</span>
+                        <span class="stack-tech-desc">Database in memoria ultra-rapido, usato per cache e sessioni temporanee.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🔍</span>
+                      <div>
+                        <span class="stack-tech-name">ORM / Query Builder</span>
+                        <span class="stack-tech-desc">Strumenti che semplificano le query al database dal codice applicativo.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CLOUD & INFRA -->
+              <div class="stack-layer layer-cloud" id="layer-cloud">
+                <div class="stack-layer-header" onclick="toggleLayer('layer-cloud')">
+                  <div class="stack-layer-dot"></div>
+                  <span class="stack-layer-num">04</span>
+                  <div>
+                    <div class="stack-layer-name">Cloud &amp; Infrastruttura</div>
+                    <div class="stack-layer-subtitle">Dove l'applicazione vive e scala</div>
+                  </div>
+                  <i data-lucide="chevron-down" class="stack-layer-chevron"></i>
+                </div>
+                <div class="stack-layer-body">
+                  <div class="stack-layer-inner">
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">☁️</span>
+                      <div>
+                        <span class="stack-tech-name">AWS / Google Cloud / Azure</span>
+                        <span class="stack-tech-desc">Piattaforme cloud che ospitano l'applicazione e la rendono disponibile globalmente.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🐳</span>
+                      <div>
+                        <span class="stack-tech-name">Docker / Kubernetes</span>
+                        <span class="stack-tech-desc">Tecnologie per "contenere" e orchestrare le applicazioni in ambienti isolati e riproducibili.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">🔄</span>
+                      <div>
+                        <span class="stack-tech-name">CI/CD Pipeline</span>
+                        <span class="stack-tech-desc">Automazione che testa e distribuisce il codice ogni volta che viene aggiornato.</span>
+                      </div>
+                    </div>
+                    <div class="stack-tech-chip">
+                      <span class="stack-tech-icon">📊</span>
+                      <div>
+                        <span class="stack-tech-name">Monitoring &amp; Logging</span>
+                        <span class="stack-tech-desc">Strumenti che tracciano lo stato dell'app in tempo reale e segnalano anomalie.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Flow diagram -->
+            <div class="stack-flow">
+              <div class="stack-flow-label">Come comunicano i livelli — flusso di una richiesta</div>
+              <div class="stack-flow-nodes">
+                <div class="flow-node">
+                  <div class="flow-node-box fn-fe">
+                    <span class="flow-node-emoji">👤</span>
+                    <span class="flow-node-label" style="color:#4f6ef7;">Utente</span>
+                  </div>
+                </div>
+                <div class="flow-arrow"><div class="flow-arrow-line"></div></div>
+                <div class="flow-node">
+                  <div class="flow-node-box fn-fe">
+                    <span class="flow-node-emoji">🖥️</span>
+                    <span class="flow-node-label" style="color:#4f6ef7;">Frontend</span>
+                  </div>
+                </div>
+                <div class="flow-arrow"><div class="flow-arrow-line"></div></div>
+                <div class="flow-node">
+                  <div class="flow-node-box fn-be">
+                    <span class="flow-node-emoji">⚙️</span>
+                    <span class="flow-node-label" style="color:#8b5cf6;">Backend</span>
+                  </div>
+                </div>
+                <div class="flow-arrow"><div class="flow-arrow-line"></div></div>
+                <div class="flow-node">
+                  <div class="flow-node-box fn-db">
+                    <span class="flow-node-emoji">🗄️</span>
+                    <span class="flow-node-label" style="color:#06b6d4;">Database</span>
+                  </div>
+                </div>
+                <div class="flow-arrow"><div class="flow-arrow-line"></div></div>
+                <div class="flow-node">
+                  <div class="flow-node-box fn-cloud">
+                    <span class="flow-node-emoji">☁️</span>
+                    <span class="flow-node-label" style="color:#10b981;">Cloud</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- /STACK MAP -->
+
+        <!-- RIFLESSIONE -->
+        <div class="riflessione-section">
+          <div class="riflessione-inner">
+            <div class="riflessione-aside">
+              <div class="riflessione-aside-label">Punto di vista</div>
+              <div class="riflessione-aside-title">Riflessione Personale</div>
+            </div>
+            <div class="riflessione-body">
+              <p>Questa esperienza mi ha permesso di capire meglio quanto sia complesso il lavoro dietro le applicazioni che utilizziamo ogni giorno. Spesso si tende a dare per scontato il funzionamento di siti e software, senza considerare tutta la struttura necessaria per farli funzionare correttamente.</p>
+              <p>La parte che ho trovato più interessante è stata quella sui linguaggi di programmazione, perché mi ha fatto vedere come strumenti come JavaScript e TypeScript non siano solo teorici, ma fondamentali nello sviluppo reale di applicazioni. Inoltre, ho capito quanto sia importante lavorare in modo preciso e organizzato, soprattutto quando si collabora in gruppo.</p>
+              <p>In generale, considero questo incontro utile perché mi ha dato una visione più concreta del settore dello sviluppo software e mi ha fatto riflettere sull'importanza di migliorare le mie competenze in questo ambito.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="nav-proj">
+        <a href="mi-presento.html" class="nav-proj-btn">
+          <small><i data-lucide="arrow-left"></i> Progetto precedente</small>
+          <strong>Mi Presento</strong>
+          <span class="nav-proj-hint">2 ore &nbsp;·&nbsp; Orientamento</span>
+        </a>
+        <a href="index.html#percorso" class="nav-proj-btn next">
+          <small>Torna alla lista <i data-lucide="arrow-right"></i></small>
+          <strong>Tutti i Progetti</strong>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">FSL<span>.</span></span>
+      <p>Davide Ajazi &nbsp;·&nbsp; IIS Blaise Pascal &nbsp;·&nbsp; A.S. 2025/2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function toggleLayer(id) {
+      const layer = document.getElementById(id);
+      const isOpen = layer.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.stack-layer').forEach(l => l.classList.remove('open'));
+      // Open clicked if it wasn't open
+      if (!isOpen) layer.classList.add('open');
+      lucide.createIcons();
+    }
+    lucide.createIcons();
+  </script>
+</body>
+</html>

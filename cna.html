@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>CNA | Portfolio FSL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inner.css">
+  <style>
+    .holland-section {
+      margin: 72px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius, 16px);
+      overflow: hidden;
+    }
+    .holland-header {
+      padding: 40px 48px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .holland-tag {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(79,110,247,0.1);
+      padding: 5px 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .holland-header h2 {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+    .holland-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 480px;
+    }
+    .holland-badge {
+      background: rgba(79,110,247,0.07);
+      border: 1px solid rgba(79,110,247,0.2);
+      border-radius: 10px;
+      padding: 16px 22px;
+      text-align: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .holland-badge-num {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .holland-badge-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .holland-body { padding: 40px 48px 48px; }
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .quiz-progress-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-label {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .quiz-question { display: none; animation: fadeSlide 0.35s ease; }
+    .quiz-question.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .quiz-q-text {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: clamp(17px, 2.5vw, 21px);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .holland-header, .holland-body { padding: 28px 24px; }
+    }
+    .quiz-opt {
+      background: var(--surface2, #1c1d2a);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      text-align: left;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .quiz-opt:hover {
+      border-color: var(--accent);
+      background: rgba(79,110,247,0.06);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      background: rgba(79,110,247,0.1);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .quiz-result { display: none; animation: fadeSlide 0.4s ease; }
+    .quiz-result.active { display: block; }
+    .result-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(79,110,247,0.08);
+      border: 1px solid rgba(79,110,247,0.25);
+      border-radius: 12px;
+      padding: 18px 28px;
+      margin-bottom: 24px;
+    }
+    .result-icon { font-size: 36px; line-height: 1; }
+    .result-name {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+    }
+    .result-code {
+      font-size: 13px;
+      color: var(--accent);
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .result-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      max-width: 580px;
+    }
+    .result-jobs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .result-job {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 13px;
+    }
+    .result-bar-section { margin-bottom: 28px; }
+    .result-bar-label {
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+    .result-bars { display: flex; flex-direction: column; gap: 8px; }
+    .rbar-row { display: flex; align-items: center; gap: 12px; }
+    .rbar-name { width: 110px; font-size: 12px; color: var(--text-muted); text-align: right; flex-shrink: 0; }
+    .rbar-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .rbar-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.8s cubic-bezier(.4,0,.2,1); width: 0; }
+    .rbar-pct { font-family: var(--font-display, 'Syne', sans-serif); font-size: 11px; font-weight: 700; color: var(--accent); width: 36px; flex-shrink: 0; }
+    .quiz-restart {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display, 'Syne', sans-serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .quiz-restart:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">FSL<span>.</span></a>
+      <nav><ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#percorso">Progetti</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <main class="inner-main">
+    <div class="container">
+      <a href="index.html#percorso" class="back-link"><i data-lucide="arrow-left"></i> Tutti i progetti</a>
+
+      <div class="inner-hero">
+        <div class="inner-hero-text">
+          <span class="inner-year">4ª Superiore &nbsp;·&nbsp; Progetto 04</span>
+          <h1 class="inner-title">CNA</h1>
+          <p class="inner-sub">Incontro con le aziende del territorio a cura del CNA presso il Tecnopolo di Reggio Emilia.</p>
+          <div class="inner-meta">
+            <span><i data-lucide="clock"></i> 2 ore + test</span>
+            <span><i data-lucide="tag"></i> Orientamento</span>
+          </div>
+        </div>
+        <div class="inner-cover">
+          <img src="img/cna1.jpeg" alt="CNA Tecnopolo" onerror="this.parentElement.classList.add('inner-cover-placeholder'); this.remove();">
+        </div>
+      </div>
+
+      <div class="project-body">
+
+        <div class="proj-section" data-num="01">
+          <div class="proj-section-text">
+            <span class="proj-section-label">Il Contesto</span>
+            <h2>Il Futuro del Lavoro</h2>
+            <p>Il progetto promosso dal CNA si è svolto presso il Tecnopolo di Reggio Emilia ed è stato pensato come un momento di orientamento per avvicinare gli studenti al mondo del lavoro. Durante l'incontro è stata offerta una visione generale dei cambiamenti che stanno interessando il sistema produttivo, mettendo in evidenza le difficoltà e le trasformazioni legate al periodo attuale.</p>
+            <p>L'Italia rimane la seconda potenza manifatturiera in Europa, ma è fortemente esposta a fenomeni come la deglobalizzazione, l'invecchiamento della popolazione e una rapida transizione tecnologica che impongono nuove risposte dal mondo della formazione e del lavoro.</p>
+          </div>
+          <div class="proj-section-media">
+            <img src="img/cna1.jpeg" alt="CNA incontro" onerror="this.parentElement.classList.add('no-media'); this.remove();">
+          </div>
+        </div>
+
+        <div class="proj-section flip" data-num="02">
+          <div class="proj-section-text">
+            <span class="proj-section-label">Trasformazione Digitale</span>
+            <h2>Nuove Professioni &amp; AI</h2>
+            <p>Una parte importante è stata dedicata all'impatto della tecnologia sul lavoro. È stato spiegato come l'innovazione stia portando alla scomparsa di alcune attività ripetitive, ma allo stesso tempo alla nascita di nuove professioni legate alla programmazione, alla sicurezza informatica e alla gestione dei dati. Questo ha fatto capire quanto sia importante essere pronti ad adattarsi a un contesto in continuo cambiamento.</p>
+            <ul>
+              <li><i data-lucide="trending-up"></i> Sviluppo software e AI</li>
+              <li><i data-lucide="trending-up"></i> Cybersecurity e protezione dati</li>
+              <li><i data-lucide="trending-up"></i> Data analysis e machine learning</li>
+              <li><i data-lucide="trending-down"></i> Lavori ripetitivi ad alto rischio automazione</li>
+            </ul>
+          </div>
+          <div class="proj-section-media">
+            <img src="img/cna2.jpeg" alt="CNA presentazione" onerror="this.parentElement.classList.add('no-media'); this.remove();">
+          </div>
+        </div>
+
+        <div class="proj-section" data-num="03">
+          <div class="proj-section-text">
+            <span class="proj-section-label">Orientamento &amp; Personalità</span>
+            <h2>Il Modello di Holland</h2>
+            <p>Nella seconda parte dell'incontro si è parlato di orientamento personale. È stato presentato il modello di John L. Holland, che permette di collegare le diverse caratteristiche individuali agli ambienti lavorativi più adatti, rappresentato tramite un esagono con sei tipologie di personalità.</p>
+            <p>Sono poi state spiegate le differenze tra competenze tecniche (hard skills) e competenze trasversali (soft skills), sottolineando come entrambe siano fondamentali per inserirsi nel mondo del lavoro. Al termine dell'attività è stata svolta una breve verifica per consolidare quanto appreso.</p>
+          </div>
+          <div class="proj-section-media">
+            <img src="img/cna3.jpeg" alt="Modello Holland" onerror="this.parentElement.classList.add('no-media'); this.remove();">
+          </div>
+        </div>
+
+        <!-- QUIZ INTERATTIVO HOLLAND -->
+        <div class="holland-section">
+          <div class="holland-header">
+            <div class="holland-header-text">
+              <div class="holland-tag">Attività Interattiva</div>
+              <h2>Scopri il tuo tipo di Holland</h2>
+              <p>Durante l'incontro abbiamo parlato del modello RIASEC. Rispondi a 6 domande rapide e scopri quale delle sei personalità ti rappresenta di più.</p>
+            </div>
+            <div class="holland-badge">
+              <span class="holland-badge-num" id="quiz-counter">1/6</span>
+              <span class="holland-badge-label">Domanda</span>
+            </div>
+          </div>
+
+          <div class="holland-body">
+            <div class="quiz-progress">
+              <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-prog" style="width:0%"></div>
+              </div>
+              <span class="quiz-progress-label" id="quiz-prog-label">0%</span>
+            </div>
+
+            <div id="quiz-questions">
+              <div class="quiz-question active" data-q="0">
+                <div class="quiz-q-text">Cosa preferiresti fare nel tempo libero?</div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" data-type="R"><span class="quiz-opt-letter">A</span>Aggiustare qualcosa di rotto in casa</button>
+                  <button class="quiz-opt" data-type="I"><span class="quiz-opt-letter">B</span>Leggere articoli su scoperte scientifiche</button>
+                  <button class="quiz-opt" data-type="A"><span class="quiz-opt-letter">C</span>Disegnare, suonare o scrivere qualcosa</button>
+                  <button class="quiz-opt" data-type="S"><span class="quiz-opt-letter">D</span>Stare con amici e aiutarli con i loro problemi</button>
+                </div>
+              </div>
+
+              <div class="quiz-question" data-q="1">
+                <div class="quiz-q-text">In un progetto di gruppo, che ruolo prendi spontaneamente?</div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" data-type="E"><span class="quiz-opt-letter">A</span>Quello che organizza e motiva gli altri</button>
+                  <button class="quiz-opt" data-type="C"><span class="quiz-opt-letter">B</span>Quello che tiene traccia di tutto con ordine</button>
+                  <button class="quiz-opt" data-type="S"><span class="quiz-opt-letter">C</span>Quello che media e risolve i conflitti</button>
+                  <button class="quiz-opt" data-type="I"><span class="quiz-opt-letter">D</span>Quello che fa le ricerche e trova le informazioni</button>
+                </div>
+              </div>
+
+              <div class="quiz-question" data-q="2">
+                <div class="quiz-q-text">Quale scenario ti entusiasma di più?</div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" data-type="R"><span class="quiz-opt-letter">A</span>Costruire qualcosa con le mie mani da zero</button>
+                  <button class="quiz-opt" data-type="A"><span class="quiz-opt-letter">B</span>Creare un'opera d'arte o un contenuto creativo</button>
+                  <button class="quiz-opt" data-type="E"><span class="quiz-opt-letter">C</span>Lanciare un'idea e convincere gli altri a seguirla</button>
+                  <button class="quiz-opt" data-type="C"><span class="quiz-opt-letter">D</span>Gestire dati e processi in modo preciso</button>
+                </div>
+              </div>
+
+              <div class="quiz-question" data-q="3">
+                <div class="quiz-q-text">Quando devi prendere una decisione difficile, come ti comporti?</div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" data-type="I"><span class="quiz-opt-letter">A</span>Analizzo ogni dettaglio prima di concludere</button>
+                  <button class="quiz-opt" data-type="S"><span class="quiz-opt-letter">B</span>Chiedo consiglio a chi mi è vicino</button>
+                  <button class="quiz-opt" data-type="E"><span class="quiz-opt-letter">C</span>Mi fido del mio istinto e vado avanti</button>
+                  <button class="quiz-opt" data-type="A"><span class="quiz-opt-letter">D</span>Cerco una soluzione originale, fuori dagli schemi</button>
+                </div>
+              </div>
+
+              <div class="quiz-question" data-q="4">
+                <div class="quiz-q-text">Quale materia scolastica ti appassiona di più?</div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" data-type="R"><span class="quiz-opt-letter">A</span>Educazione tecnica o laboratorio</button>
+                  <button class="quiz-opt" data-type="I"><span class="quiz-opt-letter">B</span>Matematica o fisica</button>
+                  <button class="quiz-opt" data-type="A"><span class="quiz-opt-letter">C</span>Arte, musica o letteratura</button>
+                  <button class="quiz-opt" data-type="C"><span class="quiz-opt-letter">D</span>Informatica o economia</button>
+                </div>
+              </div>
+
+              <div class="quiz-question" data-q="5">
+                <div class="quiz-q-text">Come ti descriveresti principalmente?</div>
+                <div class="quiz-options">
+                  <button class="quiz-opt" data-type="R"><span class="quiz-opt-letter">A</span>Pratico e concreto</button>
+                  <button class="quiz-opt" data-type="S"><span class="quiz-opt-letter">B</span>Empatico e disponibile</button>
+                  <button class="quiz-opt" data-type="E"><span class="quiz-opt-letter">C</span>Ambizioso e persuasivo</button>
+                  <button class="quiz-opt" data-type="I"><span class="quiz-opt-letter">D</span>Curioso e analitico</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-result" id="quiz-result">
+              <div class="result-type">
+                <span class="result-icon" id="res-icon">🔧</span>
+                <div>
+                  <span class="result-name" id="res-name">Realistico</span>
+                  <span class="result-code" id="res-code">Tipo R — RIASEC</span>
+                </div>
+              </div>
+              <p class="result-desc" id="res-desc"></p>
+              <div class="result-jobs" id="res-jobs"></div>
+              <div class="result-bar-section">
+                <div class="result-bar-label">Distribuzione delle tue risposte</div>
+                <div class="result-bars" id="res-bars"></div>
+              </div>
+              <button class="quiz-restart" id="quiz-restart-btn">
+                <i data-lucide="rotate-ccw"></i> Rifai il quiz
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIFLESSIONE -->
+        <div class="riflessione-section">
+          <div class="riflessione-inner">
+            <div class="riflessione-aside">
+              <div class="riflessione-aside-label">Punto di vista</div>
+              <div class="riflessione-aside-title">Riflessione Personale</div>
+            </div>
+            <div class="riflessione-body">
+              <p>Questo incontro mi ha aiutato a capire meglio quanto il mondo del lavoro sia in continua evoluzione e quanto sia importante prepararsi ai cambiamenti. Ho capito che non basta avere conoscenze teoriche, ma è necessario sviluppare competenze che possano adattarsi a situazioni diverse.</p>
+              <p>La parte che ho trovato più interessante è stata quella legata alla conoscenza di sé, perché mi ha fatto riflettere su come le proprie caratteristiche personali possano influenzare le scelte future. È importante non scegliere un percorso solo in base alle opportunità, ma anche in base alle proprie capacità e interessi.</p>
+              <p>Mi ha colpito anche il discorso sulle competenze: non contano solo le abilità tecniche, ma anche il modo in cui si comunica, si collabora e si affrontano i problemi.</p>
+              <p>Nel complesso, considero questa esperienza utile perché mi ha dato una visione più concreta delle sfide e delle opportunità del mondo del lavoro, aiutandomi a riflettere in modo più consapevole sul mio futuro.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="nav-proj">
+        <a href="nonni-smart.html" class="nav-proj-btn">
+          <small><i data-lucide="arrow-left"></i> Progetto precedente</small>
+          <strong>Nonni Smart</strong>
+          <span class="nav-proj-hint">7,5 ore &nbsp;·&nbsp; Insegnamento</span>
+        </a>
+        <a href="mi-presento.html" class="nav-proj-btn next">
+          <small>Progetto successivo <i data-lucide="arrow-right"></i></small>
+          <strong>Mi Presento</strong>
+          <span class="nav-proj-hint">2 ore &nbsp;·&nbsp; Orientamento</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">FSL<span>.</span></span>
+      <p>Davide Ajazi &nbsp;·&nbsp; IIS Blaise Pascal &nbsp;·&nbsp; A.S. 2025/2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const TYPES = {
+      R: { name:'Realistico', icon:'🔧', desc:'Sei una persona pratica e concreta, che ama lavorare con oggetti, strumenti e la realtà fisica. Preferisci i fatti alle teorie e ti esprimi meglio attraverso il fare.', jobs:['Ingegnere','Tecnico','Architetto','Meccanico','Elettricista'] },
+      I: { name:'Investigativo', icon:'🔬', desc:'Sei curioso, analitico e ami capire come funzionano le cose. Ti piace affrontare problemi complessi e trovare spiegazioni razionali al mondo che ti circonda.', jobs:['Ricercatore','Medico','Programmatore','Scienziato','Analista dati'] },
+      A: { name:'Artistico', icon:'🎨', desc:"Sei creativo, originale e ami esprimere te stesso attraverso forme d'arte o comunicazione. Valuti l'intuizione e la libertà di espressione sopra ogni cosa.", jobs:['Designer','Scrittore','Musicista','Comunicatore','Fotografo'] },
+      S: { name:'Sociale', icon:'🤝', desc:"Sei empatico, collaborativo e trovi soddisfazione nell'aiutare gli altri. Sei un ottimo ascoltatore e sei portato a lavorare a contatto con le persone.", jobs:['Insegnante','Psicologo','Assistente sociale','Medico','HR Manager'] },
+      E: { name:'Intraprendente', icon:'🚀', desc:"Sei ambizioso, persuasivo e ami guidare gli altri verso obiettivi concreti. Ti piace prendere iniziative, competere e ottenere risultati tangibili.", jobs:['Manager','Imprenditore','Avvocato','Commerciale','Politico'] },
+      C: { name:'Convenzionale', icon:'📊', desc:"Sei preciso, organizzato e affidabile. Apprezzi l'ordine, le regole chiare e i sistemi strutturati. Sei bravo a gestire dati, scadenze e procedure.", jobs:['Contabile','Amministrativo','Analista finanziario','Segretario','Logista'] }
+    };
+    const typeLabels = { R:'Realistico', I:'Investigativo', A:'Artistico', S:'Sociale', E:'Intraprendente', C:'Convenzionale' };
+    const scores = { R:0, I:0, A:0, S:0, E:0, C:0 };
+    let currentQ = 0;
+    const totalQ = 6;
+
+    const questions = document.querySelectorAll('.quiz-question');
+    const progressFill = document.getElementById('quiz-prog');
+    const progressLabel = document.getElementById('quiz-prog-label');
+    const counter = document.getElementById('quiz-counter');
+    const resultEl = document.getElementById('quiz-result');
+    const questionsEl = document.getElementById('quiz-questions');
+
+    function updateProgress(q) {
+      const pct = Math.round((q / totalQ) * 100);
+      progressFill.style.width = pct + '%';
+      progressLabel.textContent = pct + '%';
+      counter.textContent = (Math.min(q + 1, totalQ)) + '/' + totalQ;
+    }
+
+    document.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', function() {
+        scores[this.dataset.type]++;
+        questions[currentQ].classList.remove('active');
+        currentQ++;
+        updateProgress(currentQ);
+        if (currentQ < totalQ) {
+          questions[currentQ].classList.add('active');
+        } else {
+          showResult();
+        }
+      });
+    });
+
+    function showResult() {
+      questionsEl.style.display = 'none';
+      let winner = 'R';
+      Object.keys(scores).forEach(t => { if (scores[t] > scores[winner]) winner = t; });
+      const data = TYPES[winner];
+      document.getElementById('res-icon').textContent = data.icon;
+      document.getElementById('res-name').textContent = data.name;
+      document.getElementById('res-code').textContent = 'Tipo ' + winner + ' — RIASEC';
+      document.getElementById('res-desc').textContent = data.desc;
+      document.getElementById('res-jobs').innerHTML = data.jobs.map(j => '<span class="result-job">'+j+'</span>').join('');
+      const total = Object.values(scores).reduce((a,b)=>a+b,0);
+      document.getElementById('res-bars').innerHTML = Object.keys(scores).map(t => {
+        const pct = total > 0 ? Math.round((scores[t]/total)*100) : 0;
+        return '<div class="rbar-row"><span class="rbar-name">'+typeLabels[t]+'</span><div class="rbar-track"><div class="rbar-fill" data-pct="'+pct+'"></div></div><span class="rbar-pct">'+pct+'%</span></div>';
+      }).join('');
+      resultEl.classList.add('active');
+      lucide.createIcons();
+      setTimeout(() => {
+        document.querySelectorAll('.rbar-fill').forEach(bar => { bar.style.width = bar.dataset.pct + '%'; });
+      }, 100);
+    }
+
+    document.getElementById('quiz-restart-btn').addEventListener('click', function() {
+      Object.keys(scores).forEach(k => scores[k] = 0);
+      currentQ = 0;
+      updateProgress(0);
+      questionsEl.style.display = 'block';
+      questions.forEach(q => q.classList.remove('active'));
+      questions[0].classList.add('active');
+      resultEl.classList.remove('active');
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
